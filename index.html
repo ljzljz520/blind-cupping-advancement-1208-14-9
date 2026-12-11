@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>盲杯晋级对照 · 可信区间工作台</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <h1>盲杯晋级对照工作台</h1>
+    <p>
+      每个对局摊开展示得票数、分差与 95% 可信区间（Jeffreys β-二项模型）。
+      区间整条高于 50% 才发晋级签；零票空组不生成区间、不参与排名；
+      统计结论绑定物理杯实体，杯号互换时结论随实体对调。
+    </p>
+  </header>
+
+  <main>
+    <section>
+      <h2>一、200 组固定试饮样本校核 <span id="cal-badge"></span></h2>
+      <p class="sub">
+        每组带已知真实偏好率与固定随机种子。要求：报出的 95% 区间中，
+        有 182–198 组把真值包进去。
+      </p>
+      <div class="metric-row" id="cal-metrics"></div>
+      <div class="scroll" id="cal-table"></div>
+    </section>
+
+    <section>
+      <h2>二、晋级排名与空组处理</h2>
+      <p class="sub">
+        按保守证据强度（区间下限）排名，票数、分差、区间与结论逐列摊开；
+        G7、G8 为零票空组，单列在排名之外。
+      </p>
+      <div class="scroll" id="rank-table"></div>
+      <div class="legend">
+        <span class="l-thin">窄区间（宽 &lt; 10%）：强证据</span>
+        <span class="l-mid">中等区间（10–25%）</span>
+        <span class="l-wide">宽区间（&gt; 25%）：弱证据，不下结论</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>三、证据宽窄的区分度：全胜不等于同样笃定</h2>
+      <p class="sub">同样是全胜，3 票与 300 票的可信区间宽度相差约 65 倍。</p>
+      <div class="cup-grid" id="width-contrast"></div>
+    </section>
+
+    <section>
+      <h2>四、杯号互换，结论跟着物理杯走</h2>
+      <p class="sub">
+        票数记在物理杯实体上，杯号只是可更换的标签。互换两只杯子的杯号后，
+        区间与晋级结论随实体整体对调。
+      </p>
+      <div class="controls">
+        <button id="swap-btn">互换 1 号 / 2 号杯号</button>
+        <button class="secondary" id="reset-swap-btn">恢复原贴号</button>
+      </div>
+      <div class="swap-note" id="swap-state" style="margin-bottom:12px"></div>
+      <div class="cup-grid" id="swap-grid"></div>
+    </section>
+
+    <section>
+      <h2>五、三杯互赢循环：保留逐对范围，暂缓总体晋级</h2>
+      <p class="sub">
+        A 胜 B（0.70）、B 胜 C（0.65）、C 胜 A（0.60）构成循环；
+        其中 PAIR-CA 开局只有一位独立评委，另两对各 60 票充分重复。
+        逐对补入独立评委后，实际晋级签与已知对饮概率逐项核对。
+      </p>
+      <div class="controls">
+        <button class="secondary" id="reset-cycle-btn">重置为开局（含单评委对局）</button>
+      </div>
+      <div id="cycle-table"></div>
+      <div class="verdict-box" id="cycle-verdict"></div>
+    </section>
+
+    <section>
+      <h2>六、2 万组批量区间 · 四核 2 秒预算</h2>
+      <p class="sub">
+        20,000 个随机对局切成 4 片交给 Web Worker 并行，
+        不支持 Worker 的环境自动回退主线程。
+      </p>
+      <div class="controls">
+        <button id="bench-btn">运行 20,000 组批算</button>
+      </div>
+      <div id="bench-result" class="mono"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

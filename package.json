@@ -1,0 +1,10 @@
+{
+  "name": "blind-cup-interval-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/run-tests.mjs",
+    "serve": "python3 -m http.server 8099"
+  }
+}
