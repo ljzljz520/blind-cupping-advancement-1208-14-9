@@ -43,6 +43,52 @@ export function calibrationReport(panels, level = 0.95) {
   };
 }
 
+// ---------- 200 sealed samples with a KNOWN advantage ----------
+// Distinct from the calibration panels: every sealed sample carries a known
+// true win rate strictly above 50% (a real, signed advantage). The 95%
+// interval must contain that true value in 184..196 of the 200 samples.
+
+export function buildSealedSamples(seed = 20261213, count = 200) {
+  const rng = mulberry32(seed);
+  const samples = [];
+  for (let i = 0; i < count; i++) {
+    // Known advantage spread across the realistic upper range (0.55..0.95).
+    const knownP = 0.55 + rng() * 0.4;
+    // Enough judges that intervals are informative but not all identical.
+    const n = [20, 30, 40, 60, 80, 120, 160, 240][Math.floor(rng() * 8)];
+    const votes = bernoulliTrials(mulberry32((seed ^ Math.imul(i + 1, 2654435761)) >>> 0), n, knownP);
+    samples.push({
+      id: `SEAL-${String(i + 1).padStart(3, '0')}`,
+      focalId: `封样杯${(i % 5) + 1}号`,
+      otherId: `封样对照${(i % 5) + 1}号`,
+      knownP,
+      focalVotes: votes,
+      otherVotes: n - votes,
+    });
+  }
+  return samples;
+}
+
+export function sealedSampleReport(samples, level = 0.95) {
+  let covered = 0;
+  const rows = samples.map((s) => {
+    const r = analyzeMatchup(s);
+    const coveredHere = r.lo <= s.knownP && s.knownP <= r.hi;
+    if (coveredHere) covered++;
+    return { sample: s, result: r, covered: coveredHere, knownAdvantage: s.knownP > 0.5 };
+  });
+  return {
+    covered,
+    total: samples.length,
+    rate: covered / samples.length,
+    targetLo: 184,
+    targetHi: 196,
+    pass: covered >= 184 && covered <= 196,
+    allHaveAdvantage: rows.every((x) => x.knownAdvantage),
+    rows,
+  };
+}
+
 // ---------- ranking demo, including zero-vote empty groups ----------
 
 export function buildRankingDemo() {

@@ -86,6 +86,59 @@
       </div>
       <div id="bench-result" class="mono"></div>
     </section>
+
+    <section>
+      <h2>七、终审排桌：席位按优势可信范围分配 <span id="seat-badge"></span></h2>
+      <p class="sub">
+        只有整条 95% 区间都落在 50% 一侧的对局才发终审席；席位按优势的保守下限
+        （胜方胜率下限）排序，再按区间窄、样本多破平。跨过 50% 的组合退回加测再尝；
+        同一只物理实杯即便赢下多场，也绝不重复占席。演练为 48 组抢 12 席，中途穿插撤样。
+      </p>
+      <div class="controls">
+        <button id="seat-drill-btn">跑完整演练（48 组抢 12 席 · 含撤样）</button>
+        <button class="secondary" id="seat-reset-btn">重置排桌</button>
+      </div>
+      <div class="metric-row" id="seat-metrics"></div>
+      <h3 class="block-title">已定席位（按优势下限排序）</h3>
+      <div class="scroll" id="seat-table"></div>
+      <h3 class="block-title">退回加测再尝（区间跨过 50%）</h3>
+      <div class="scroll" id="seat-retaste"></div>
+      <h3 class="block-title">同杯让席 / 候补</h3>
+      <div class="scroll" id="seat-others"></div>
+      <div class="verdict-box" id="seat-drill-result"></div>
+    </section>
+
+    <section>
+      <h2>八、重复灌水 vs 独立复尝：区间只认新评次 <span id="dedup-badge"></span></h2>
+      <p class="sub">
+        同一场评次硬复制 10 份再归档，评次台账按 sessionId 去重，票数与区间纹丝不动；
+        真正补进 10 组独立复尝后，样本量才增加、区间才应比原先收窄。
+      </p>
+      <div class="cup-grid" id="dedup-grid"></div>
+      <div class="swap-note" id="dedup-note"></div>
+    </section>
+
+    <section>
+      <h2>九、200 套已知优势封样核验 <span id="seal-badge"></span></h2>
+      <p class="sub">
+        每套封样都带一个已知的真实优势（胜率 &gt; 50%）。要求 95% 区间包住真值的套数
+        落在 184–196 套之间。
+      </p>
+      <div class="metric-row" id="seal-metrics"></div>
+      <div class="scroll" id="seal-table"></div>
+    </section>
+
+    <section>
+      <h2>十、现场高并发收签 · 余席刷新延迟 <span id="live-badge"></span></h2>
+      <p class="sub">
+        双通道客户端并发投签，收签写入串行化；余席刷新直接读取已提交快照。
+        要求：稳定收签 ≥ 50 张/秒，余席刷新 P95 &lt; 90 ms。
+      </p>
+      <div class="controls">
+        <button id="live-btn">跑现场收签压测</button>
+      </div>
+      <div id="live-result" class="mono"></div>
+    </section>
   </main>
 
   <script type="module" src="./src/app.js"></script>

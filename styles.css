@@ -143,3 +143,19 @@ ul.tickets li { margin: 4px 0; }
 .mono { font-variant-numeric: tabular-nums; }
 .swap-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
 .entity-tag { color: var(--accent); font-weight: 700; }
+
+.block-title { font-size: 14px; margin: 18px 0 8px; color: var(--muted); font-weight: 600; }
+.seat-no {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent); color: #08111c; font-weight: 800; font-size: 12px;
+}
+.seat-cup { font-weight: 700; color: var(--text); }
+.strength-num { font-variant-numeric: tabular-nums; font-weight: 700; }
+.dup-highlight { color: var(--good); font-weight: 700; }
+.seal-ok { color: var(--good); }
+.seal-miss { color: var(--bad); }
+.live-metric { margin: 6px 0; font-size: 13px; }
+.live-metric b { font-variant-numeric: tabular-nums; }
+.trace-line { font-size: 12px; color: var(--muted); margin: 2px 0; }
+.trace-line b { color: var(--text); }
